@@ -1,0 +1,44 @@
+Update the existing project with the following improvements and bug fixes. Do not rebuild from scratch. Modify and enhance the current codebase while preserving existing functionality.
+
+AUTHENTICATION & SECURITY
+Make phone number mandatory for signup and login.
+Implement secure OTP-based authentication.
+Ensure shop name is permanently tied to the account after creation and cannot be changed unintentionally.
+All business data must be securely scoped to the logged-in account only.
+LANGUAGE HANDLING
+Fix language switching across the entire app.
+Even when users select Hindi or another language, product names must be stored internally in English.
+Ensure multi-language voice and text input continues to work across all features.
+PRODUCT & INVENTORY FIXES
+Add image support for every product (image required field).
+Add quantity units for all products:
+pieces, packets, kg, grams, litres, boxes, trays, custom units.
+When a product is added in the Buy (Import) flow:
+Automatically create product if not exists.
+Add it to product catalog.
+Update stock.
+Make it instantly available in Sell flow.
+Make supplier name optional.
+Make bill number optional.
+Improve Buy flow UI to make purchase entry faster and simpler.
+CREDIT MANAGEMENT
+Add option to create new customers directly inside credit flow.
+Ensure credit balances update correctly after every sale/payment.
+EXPENSE & PROFIT CALCULATION FIXES
+Fix bug where Today’s Expenses is not updating.
+Ensure real-time calculation updates for:
+Total Sales
+Total Expenses
+Credit Outstanding
+Profit
+REMINDERS & ALERTS FIXES
+Fix reminders not closing properly.
+Fix alerts not triggering.
+Ensure notifications work reliably.
+UI/UX FIXES
+“More” menu should open as a side drawer.
+Drawer must close smoothly without needing a close button.
+Improve responsiveness and usability while keeping UI simple and icon-driven.
+GOAL
+
+Polish the MVP into a stable, secure, and fully functional prototype with accurate calculations, improved usability, reliable reminders, and production-ready behavior.

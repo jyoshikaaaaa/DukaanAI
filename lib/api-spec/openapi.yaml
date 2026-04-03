@@ -3,20 +3,36 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: DukanAI - Smart Shop Assistant API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product/inventory management
+  - name: sales
+    description: Sales transactions
+  - name: purchases
+    description: Purchase (import) transactions
+  - name: customers
+    description: Customer management
+  - name: credit
+    description: Credit (udhaar) management
+  - name: expenses
+    description: Shop expense tracking
+  - name: reminders
+    description: Low-stock and business reminders
+  - name: insights
+    description: Analytics and business insights
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +40,506 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Products ──────────────────────────────────────────────────────────────
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: lowStock
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductBody"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Sales ──────────────────────────────────────────────────────────────────
+  /sales:
+    get:
+      operationId: listSales
+      tags: [sales]
+      summary: List sales
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: paymentMode
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of sales
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sale"
+    post:
+      operationId: createSale
+      tags: [sales]
+      summary: Create a new sale
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSaleBody"
+      responses:
+        "201":
+          description: Created sale
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sale"
+
+  /sales/{id}:
+    get:
+      operationId: getSale
+      tags: [sales]
+      summary: Get sale by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sale
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sale"
+
+  # ── Purchases ─────────────────────────────────────────────────────────────
+  /purchases:
+    get:
+      operationId: listPurchases
+      tags: [purchases]
+      summary: List purchases
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: supplier
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of purchases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Purchase"
+    post:
+      operationId: createPurchase
+      tags: [purchases]
+      summary: Create a new purchase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePurchaseBody"
+      responses:
+        "201":
+          description: Created purchase
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Purchase"
+
+  # ── Customers ─────────────────────────────────────────────────────────────
+  /customers:
+    get:
+      operationId: listCustomers
+      tags: [customers]
+      summary: List customers
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Customer"
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCustomerBody"
+      responses:
+        "201":
+          description: Created customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      tags: [customers]
+      summary: Get customer by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /customers/{id}/credit-entries:
+    get:
+      operationId: listCustomerCreditEntries
+      tags: [customers]
+      summary: List credit entries for a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of credit entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CreditEntry"
+
+  # ── Credit ────────────────────────────────────────────────────────────────
+  /credit:
+    get:
+      operationId: listCreditEntries
+      tags: [credit]
+      summary: List credit entries
+      parameters:
+        - name: customerId
+          in: query
+          schema:
+            type: integer
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of credit entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CreditEntry"
+    post:
+      operationId: createCreditEntry
+      tags: [credit]
+      summary: Create a credit entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCreditEntryBody"
+      responses:
+        "201":
+          description: Created credit entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditEntry"
+
+  /credit/{id}/repay:
+    post:
+      operationId: repayCreditEntry
+      tags: [credit]
+      summary: Record a repayment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RepayCreditBody"
+      responses:
+        "200":
+          description: Updated credit entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditEntry"
+
+  # ── Expenses ──────────────────────────────────────────────────────────────
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [expenses]
+      summary: List expenses
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+    post:
+      operationId: createExpense
+      tags: [expenses]
+      summary: Create expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExpenseBody"
+      responses:
+        "201":
+          description: Created expense
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+
+  /expenses/{id}:
+    delete:
+      operationId: deleteExpense
+      tags: [expenses]
+      summary: Delete expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /expenses/summary:
+    get:
+      operationId: getExpenseSummary
+      tags: [expenses]
+      summary: Get expense summary
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [day, week, month]
+      responses:
+        "200":
+          description: Expense summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpenseSummary"
+
+  # ── Reminders ─────────────────────────────────────────────────────────────
+  /reminders:
+    get:
+      operationId: listReminders
+      tags: [reminders]
+      summary: List active reminders
+      responses:
+        "200":
+          description: List of reminders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Reminder"
+
+  /reminders/{id}/dismiss:
+    post:
+      operationId: dismissReminder
+      tags: [reminders]
+      summary: Dismiss a reminder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dismissed reminder
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reminder"
+
+  # ── Insights ──────────────────────────────────────────────────────────────
+  /insights/dashboard:
+    get:
+      operationId: getDashboardInsights
+      tags: [insights]
+      summary: Get dashboard summary
+      responses:
+        "200":
+          description: Dashboard insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardInsights"
+
+  /insights/products:
+    get:
+      operationId: getProductInsights
+      tags: [insights]
+      summary: Get product performance insights
+      responses:
+        "200":
+          description: Product insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductInsights"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +550,487 @@ components:
       required:
         - status
 
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameEn:
+          type: string
+          description: Canonical English name (stored internally always)
+        category:
+          type: string
+        unit:
+          type: string
+          enum: [pieces, packets, kg, grams, litres, boxes, trays, custom]
+        customUnit:
+          type: string
+        sellingPrice:
+          type: number
+        costPrice:
+          type: number
+        currentStock:
+          type: number
+        minStockLevel:
+          type: number
+        imageUrl:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - nameEn
+        - unit
+        - sellingPrice
+        - costPrice
+        - currentStock
+        - minStockLevel
+        - isActive
+        - createdAt
+
+    CreateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        nameEn:
+          type: string
+          description: English name (canonical internal name)
+        category:
+          type: string
+        unit:
+          type: string
+          enum: [pieces, packets, kg, grams, litres, boxes, trays, custom]
+        customUnit:
+          type: string
+        sellingPrice:
+          type: number
+        costPrice:
+          type: number
+        currentStock:
+          type: number
+        minStockLevel:
+          type: number
+        imageUrl:
+          type: string
+      required:
+        - name
+        - nameEn
+        - unit
+        - sellingPrice
+        - costPrice
+        - currentStock
+        - minStockLevel
+
+    UpdateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        nameEn:
+          type: string
+        category:
+          type: string
+        unit:
+          type: string
+          enum: [pieces, packets, kg, grams, litres, boxes, trays, custom]
+        customUnit:
+          type: string
+        sellingPrice:
+          type: number
+        costPrice:
+          type: number
+        currentStock:
+          type: number
+        minStockLevel:
+          type: number
+        imageUrl:
+          type: string
+        isActive:
+          type: boolean
+
+    Sale:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+        totalAmount:
+          type: number
+        paidAmount:
+          type: number
+        creditAmount:
+          type: number
+        paymentMode:
+          $ref: "#/components/schemas/SalePaymentMode"
+        notes:
+          type: string
+        voiceInput:
+          type: string
+        language:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - items
+        - totalAmount
+        - paidAmount
+        - creditAmount
+        - paymentMode
+        - createdAt
+
+    SalePaymentMode:
+      type: string
+      enum: [cash, upi, credit]
+
+    CreateSaleBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreateSaleBodyItemsItem"
+        paymentMode:
+          $ref: "#/components/schemas/SalePaymentMode"
+        paidAmount:
+          type: number
+        voiceInput:
+          type: string
+        language:
+          type: string
+        notes:
+          type: string
+      required:
+        - items
+        - paymentMode
+        - paidAmount
+
+    CreateSaleBodyItemsItem:
+      type: object
+      properties:
+        productId:
+          type: integer
+        quantity:
+          type: number
+        pricePerUnit:
+          type: number
+      required:
+        - productId
+        - quantity
+        - pricePerUnit
+
+    Purchase:
+      type: object
+      properties:
+        id:
+          type: integer
+        supplierName:
+          type: string
+        invoiceNumber:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+        totalAmount:
+          type: number
+        notes:
+          type: string
+        voiceInput:
+          type: string
+        language:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - items
+        - totalAmount
+        - createdAt
+
+    CreatePurchaseBody:
+      type: object
+      properties:
+        supplierName:
+          type: string
+        invoiceNumber:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreatePurchaseBodyItemsItem"
+        notes:
+          type: string
+        voiceInput:
+          type: string
+        language:
+          type: string
+        createNewProducts:
+          type: boolean
+          description: If true, auto-create products that don't exist yet
+      required:
+        - items
+
+    CreatePurchaseBodyItemsItem:
+      type: object
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+          description: Used when creating a new product if productId is not provided
+        quantity:
+          type: number
+        costPerUnit:
+          type: number
+        sellingPrice:
+          type: number
+        unit:
+          type: string
+          enum: [pieces, packets, kg, grams, litres, boxes, trays, custom]
+      required:
+        - quantity
+        - costPerUnit
+
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        totalCredit:
+          type: number
+        totalPaid:
+          type: number
+        pendingBalance:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - totalCredit
+        - totalPaid
+        - pendingBalance
+        - createdAt
+
+    CreateCustomerBody:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+      required:
+        - name
+
+    CreditEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        amount:
+          type: number
+        paidAmount:
+          type: number
+        pendingAmount:
+          type: number
+        status:
+          type: string
+        description:
+          type: string
+        dueDate:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - customerId
+        - customerName
+        - amount
+        - paidAmount
+        - pendingAmount
+        - status
+        - createdAt
+
+    CreateCreditEntryBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        dueDate:
+          type: string
+      required:
+        - amount
+
+    RepayCreditBody:
+      type: object
+      properties:
+        amount:
+          type: number
+      required:
+        - amount
+
+    Expense:
+      type: object
+      properties:
+        id:
+          type: integer
+        amount:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        voiceInput:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - amount
+        - category
+        - createdAt
+
+    CreateExpenseBody:
+      type: object
+      properties:
+        amount:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        voiceInput:
+          type: string
+      required:
+        - amount
+        - category
+
+    ExpenseSummary:
+      type: object
+      properties:
+        totalExpenses:
+          type: number
+        byCategory:
+          type: array
+          items:
+            type: object
+        period:
+          type: string
+      required:
+        - totalExpenses
+        - byCategory
+        - period
+
+    Reminder:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        title:
+          type: string
+        message:
+          type: string
+        productId:
+          type: integer
+        productName:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        isDismissed:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - title
+        - message
+        - severity
+        - isDismissed
+        - createdAt
+
+    DashboardInsights:
+      type: object
+      properties:
+        todaySales:
+          type: number
+        todayExpenses:
+          type: number
+        todayProfit:
+          type: number
+        totalPendingCredit:
+          type: number
+        weekSales:
+          type: number
+        lowStockCount:
+          type: integer
+      required:
+        - todaySales
+        - todayExpenses
+        - todayProfit
+        - totalPendingCredit
+        - weekSales
+        - lowStockCount
+
+    ProductInsights:
+      type: object
+      properties:
+        fastMovers:
+          type: array
+          items:
+            type: object
+        slowMovers:
+          type: array
+          items:
+            type: object
+        reorderList:
+          type: array
+          items:
+            type: object
+      required:
+        - fastMovers
+        - slowMovers
+        - reorderList
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
