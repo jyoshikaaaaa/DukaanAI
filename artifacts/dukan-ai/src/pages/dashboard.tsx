@@ -1,7 +1,8 @@
 import { useGetDashboardInsights } from "@workspace/api-client-react";
 import { useLanguage } from "@/hooks/use-language";
 import { Card, CardContent } from "@/components/ui/card";
-import { IndianRupee, TrendingUp, Receipt, Users, AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { IndianRupee, TrendingUp, Receipt, Users, AlertTriangle, ShoppingCart, PackagePlus } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Dashboard() {
